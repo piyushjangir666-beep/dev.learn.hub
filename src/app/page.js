@@ -38,8 +38,8 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="hero-bg grid-bg" style={{ padding: '80px 24px', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 60, alignItems: 'center' }}>
+      <section className="hero-bg grid-bg hero-section" style={{ padding: '80px 24px', position: 'relative', overflow: 'hidden' }}>
+        <div className="hero-grid" style={{ maxWidth: 1280, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 60, alignItems: 'center' }}>
           <div>
             <div className="badge" style={{ background: '#7c3aed20', color: 'var(--purple2)', border: '1px solid #7c3aed40', marginBottom: 24 }}>
               <Zap size={12} style={{ marginRight: 6 }} /> #1 Developer Learning Platform
@@ -52,7 +52,7 @@ export default function Home() {
             <p style={{ color: 'var(--muted)', fontSize: 18, lineHeight: 1.7, marginBottom: 36, maxWidth: 480 }}>
               Your complete platform to learn programming, practice real projects, read notes & become a top developer.
             </p>
-            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+            <div className="hero-btns" style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
               <Link href="/courses" className="btn-primary pulse-glow" style={{ textDecoration: 'none', fontSize: 15, padding: '12px 28px' }}>
                 Explore Courses <ArrowRight size={16} />
               </Link>
@@ -73,7 +73,7 @@ export default function Home() {
           </div>
 
           {/* Code Card */}
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <div className="hero-code-card" style={{ display: 'flex', justifyContent: 'center' }}>
             <div className="glass glow float" style={{ borderRadius: 16, padding: 0, overflow: 'hidden', width: '100%', maxWidth: 420 }}>
               {/* Window bar */}
               <div style={{ background: '#1a1a2e', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: 8, borderBottom: '1px solid var(--border)' }}>
@@ -150,8 +150,8 @@ export default function Home() {
       {/* CTA Banner */}
       <section style={{ padding: '60px 24px' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto' }}>
-          <div style={{ background: 'linear-gradient(135deg, #7c3aed20, #06b6d420)', border: '1px solid #7c3aed30', borderRadius: 20, padding: '60px 40px', textAlign: 'center' }}>
-            <h2 className="font-grotesk" style={{ fontSize: 36, fontWeight: 800, marginBottom: 16 }}>
+          <div className="cta-box" style={{ background: 'linear-gradient(135deg, #7c3aed20, #06b6d420)', border: '1px solid #7c3aed30', borderRadius: 20, padding: '60px 40px', textAlign: 'center' }}>
+            <h2 className="font-grotesk cta-title" style={{ fontSize: 36, fontWeight: 800, marginBottom: 16 }}>
               Start Your <span className="grad">Learning Journey</span> Today
             </h2>
             <p style={{ color: 'var(--muted)', fontSize: 16, marginBottom: 32 }}>Join 50,000+ developers who are already learning on dev.learn.hub</p>

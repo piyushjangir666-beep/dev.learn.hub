@@ -205,6 +205,115 @@ body {
   animation: shimmer 1.5s infinite;
 }
 
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hidden-mobile { display: none !important; }
+  .mobile-menu-btn { display: flex !important; }
+
+  /* Hero grid → single col */
+  .hero-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .hero-code-card { display: none !important; }
+  .hero-section { padding: 48px 16px !important; }
+
+  /* 2-col grids → single col */
+  .two-col { grid-template-columns: 1fr !important; gap: 24px !important; }
+
+  /* Sidebar + content → single col */
+  .sidebar-layout { grid-template-columns: 1fr !important; }
+  .sidebar-col { display: none !important; }
+  .sidebar-col.open { display: block !important; }
+
+  /* Filter chips horizontal scroll */
+  .filter-row { flex-wrap: nowrap !important; overflow-x: auto !important; padding-bottom: 8px; }
+  .filter-row::-webkit-scrollbar { display: none; }
+
+  /* Stats 2x2 */
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Dashboard sidebar hidden on mobile */
+  .dash-sidebar { display: none !important; }
+  .dash-sidebar.open { display: flex !important; position: fixed; top: 64px; left: 0; height: calc(100vh - 64px); z-index: 200; }
+  .dash-content { padding: 20px 16px !important; }
+
+  /* Login split → single col */
+  .login-grid { grid-template-columns: 1fr !important; }
+  .login-left { display: none !important; }
+
+  /* Contact grid */
+  .contact-grid { grid-template-columns: 1fr !important; }
+  .contact-form-grid { grid-template-columns: 1fr !important; }
+
+  /* Note/Course detail */
+  .detail-grid { grid-template-columns: 1fr !important; }
+  .detail-sticky { position: static !important; }
+
+  /* CTA padding */
+  .cta-box { padding: 36px 20px !important; }
+  .cta-title { font-size: 24px !important; }
+
+  /* Page padding */
+  .page-wrap { padding: 24px 16px !important; }
+
+  /* Blog card flex → col */
+  .blog-card-inner { flex-direction: column !important; gap: 12px !important; }
+  .blog-icon { width: 56px !important; height: 56px !important; font-size: 26px !important; }
+
+  /* Notes card */
+  .note-card { flex-wrap: wrap !important; }
+  .note-read-btn { width: 100% !important; justify-content: center !important; }
+
+  /* Tutorials card */
+  .tut-card { flex-wrap: wrap !important; }
+
+  /* Dashboard stats 2x2 */
+  .dash-stats { grid-template-columns: repeat(2, 1fr) !important; }
+  .dash-bottom { grid-template-columns: 1fr !important; }
+
+  /* About grid */
+  .about-grid { grid-template-columns: 1fr !important; }
+  .about-img { height: 200px !important; }
+
+  /* Mobile bottom nav */
+  .mobile-bottom-nav { display: flex !important; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .dash-stats { grid-template-columns: repeat(2, 1fr) !important; }
+  .hero-btns { flex-direction: column !important; }
+  .hero-btns a, .hero-btns button { width: 100% !important; justify-content: center !important; }
+}
+
+/* Mobile bottom nav */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10,10,15,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 8px 0 12px;
+  z-index: 99;
+  justify-content: space-around;
+  align-items: center;
+}
+.mobile-bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 8px;
+  transition: color 0.2s;
+}
+.mobile-bottom-nav a.active { color: var(--purple2); }
+
 /* Noise texture overlay */
 .noise::before {
   content: '';
