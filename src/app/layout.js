@@ -17,7 +17,7 @@ export default function RootLayout({ children }) {
       </head>
       <body style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
         <Navbar />
-        <main style={{ flex: 1, paddingBottom: 0 }} className="main-content">{children}</main>
+        <main style={{ flex: 1 }} className="main-content">{children}</main>
         <Footer />
         <style>{`
           @media (max-width: 768px) {

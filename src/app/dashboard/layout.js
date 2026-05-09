@@ -16,27 +16,27 @@ export default function DashboardLayout({ children }) {
   const path = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  const navItemStyle = (href) => ({
+    display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, marginBottom: 4, fontSize: 14, fontWeight: 500, textDecoration: 'none',
+    background: path === href ? 'rgba(124,58,237,0.1)' : 'transparent',
+    color: path === href ? '#a855f7' : '#94a3b8',
+    borderLeft: path === href ? '3px solid #7c3aed' : '3px solid transparent',
+  });
+
   const SidebarContent = () => (
     <>
       <div style={{ marginBottom: 8 }}>
-        <p style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0 10px', marginBottom: 8 }}>Menu</p>
+        <p style={{ fontSize: 11, color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0 10px', marginBottom: 8 }}>Menu</p>
         {navItems.map(item => (
-          <Link key={item.href} href={item.href} onClick={() => setSidebarOpen(false)} style={{ textDecoration: 'none' }}>
-            <div style={{
-              display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, marginBottom: 4, fontSize: 14, fontWeight: 500,
-              background: path === item.href ? '#7c3aed20' : 'transparent',
-              color: path === item.href ? 'var(--purple2)' : 'var(--muted)',
-              borderLeft: path === item.href ? '3px solid var(--purple)' : '3px solid transparent',
-            }}>
-              {item.icon} {item.label}
-            </div>
+          <Link key={item.href} href={item.href} onClick={() => setSidebarOpen(false)} style={navItemStyle(item.href)}>
+            {item.icon} {item.label}
           </Link>
         ))}
       </div>
       <div style={{ marginTop: 16 }}>
-        <p style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0 10px', marginBottom: 8 }}>Other</p>
+        <p style={{ fontSize: 11, color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '0 10px', marginBottom: 8 }}>Other</p>
         {[{ icon: <Bookmark size={18} />, label: 'Bookmarks' }, { icon: <Download size={18} />, label: 'Downloads' }].map(item => (
-          <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, marginBottom: 4, fontSize: 14, color: 'var(--muted)', cursor: 'pointer' }}>
+          <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, marginBottom: 4, fontSize: 14, color: '#94a3b8', cursor: 'pointer' }}>
             {item.icon} {item.label}
           </div>
         ))}
@@ -52,17 +52,17 @@ export default function DashboardLayout({ children }) {
   return (
     <div style={{ display: 'flex', minHeight: 'calc(100vh - 60px)' }}>
       {/* Desktop Sidebar */}
-      <aside className="dash-sidebar-desktop" style={{ width: 220, background: 'var(--bg2)', borderRight: '1px solid var(--border)', padding: '20px 12px', flexShrink: 0, position: 'sticky', top: 60, height: 'calc(100vh - 60px)', overflowY: 'auto' }}>
+      <aside className="dash-sidebar-desktop" style={{ width: 220, background: '#111118', borderRight: '1px solid rgba(255,255,255,0.07)', padding: '20px 12px', flexShrink: 0, position: 'sticky', top: 60, height: 'calc(100vh - 60px)', overflowY: 'auto' }}>
         <SidebarContent />
       </aside>
 
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex' }}>
-          <div style={{ width: 240, background: 'var(--bg2)', borderRight: '1px solid var(--border)', padding: '20px 12px', overflowY: 'auto' }}>
+          <div style={{ width: 240, background: '#111118', borderRight: '1px solid rgba(255,255,255,0.07)', padding: '20px 12px', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, padding: '0 10px' }}>
               <span style={{ fontWeight: 700, fontSize: 15 }}>Menu</span>
-              <button onClick={() => setSidebarOpen(false)} style={{ background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer' }}><X size={20} /></button>
+              <button onClick={() => setSidebarOpen(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}><X size={20} /></button>
             </div>
             <SidebarContent />
           </div>
@@ -72,14 +72,13 @@ export default function DashboardLayout({ children }) {
 
       {/* Content */}
       <div style={{ flex: 1, overflowY: 'auto' }}>
-        {/* Mobile header */}
-        <div className="dash-mobile-header" style={{ display: 'none', alignItems: 'center', gap: 12, padding: '14px 16px', borderBottom: '1px solid var(--border)', background: 'var(--bg2)', position: 'sticky', top: 0, zIndex: 10 }}>
-          <button onClick={() => setSidebarOpen(true)} style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8, padding: '8px', display: 'flex', alignItems: 'center', color: 'var(--text)', cursor: 'pointer' }}>
+        <div className="dash-mobile-header" style={{ display: 'none', alignItems: 'center', gap: 12, padding: '14px 16px', borderBottom: '1px solid rgba(255,255,255,0.07)', background: '#111118', position: 'sticky', top: 0, zIndex: 10 }}>
+          <button onClick={() => setSidebarOpen(true)} style={{ background: '#16161f', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 8, padding: '8px', display: 'flex', alignItems: 'center', color: '#f1f5f9', cursor: 'pointer' }}>
             <Menu size={18} />
           </button>
           <span style={{ fontWeight: 700, fontSize: 15 }}>Dashboard</span>
         </div>
-        <div className="dash-content" style={{ padding: '28px 28px' }}>
+        <div className="dash-content" style={{ padding: '28px' }}>
           {children}
         </div>
       </div>
